@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using hw.Services;
+//using hw.Services;
 using hw.Interfaces;
 
 namespace hw.Controllers;
@@ -13,32 +13,31 @@ public class bookController : ControllerBase
 
     public bookController(IbookService bookService)
     {
-        this.bookService=bookService;
-        
+        this.bookService = bookService;
     }
-    
 
     [HttpGet]
     public IEnumerable<book> Get()
     {
-       bookService.GetAll();
+        return bookService.GetAll();
     }
 
 
     [HttpGet("{name}")]
-    public IEnumerable<book> Get(string name)
+    public book Get(string name)
     {
-          var res = bookService.Get(name); 
+        var res = bookService.Get(name);
 
         if (res == null)
-            return NotFound();
-        
+            return null;
+
         return res;
     }
 
 
     [HttpPost]
-    public IActionResult Add(book book){
+    public IActionResult Add(book book)
+    {
         bookService.Add(book);
         return CreatedAtAction(nameof(Add), book);
     }
@@ -47,7 +46,7 @@ public class bookController : ControllerBase
     public IActionResult Update(String name,book book){
      if(bookService.Get(name)==null)
         return NotFound();
-        bookService.Update(String name,book book);
+        bookService.Update( name, book);
         return CreatedAtAction(nameof(Update), book);
     }
 
@@ -55,7 +54,7 @@ public class bookController : ControllerBase
     public IActionResult Delete(String name){
        if(bookService.Get(name)==null)
         return NotFound();
-        bookService.Delete(String name);
-        return CreatedAtAction(nameof(Delete), book);
+        bookService.Delete( name);
+        return Ok();
     }
 }

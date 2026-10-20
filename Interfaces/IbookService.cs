@@ -6,7 +6,7 @@ namespace hw.Interfaces;
 
         void Add(book book);
 
-        void Delete(String name);
+        bool Delete(String name);
 
         void Update(String name, book book);
 
