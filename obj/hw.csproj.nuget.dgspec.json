@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "Z:\\יד תשפז\\פינסקי אהובה\\hw\\hw.csproj": {}
+    "C:\\Users\\huser\\Desktop\\CoreHW\\hw.csproj": {}
   },
   "projects": {
-    "Z:\\יד תשפז\\פינסקי אהובה\\hw\\hw.csproj": {
+    "C:\\Users\\huser\\Desktop\\CoreHW\\hw.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "Z:\\יד תשפז\\פינסקי אהובה\\hw\\hw.csproj",
+        "projectUniqueName": "C:\\Users\\huser\\Desktop\\CoreHW\\hw.csproj",
         "projectName": "hw",
-        "projectPath": "Z:\\יד תשפז\\פינסקי אהובה\\hw\\hw.csproj",
+        "projectPath": "C:\\Users\\huser\\Desktop\\CoreHW\\hw.csproj",
         "packagesPath": "C:\\Users\\huser\\.nuget\\packages\\",
-        "outputPath": "Z:\\יד תשפז\\פינסקי אהובה\\hw\\obj\\",
+        "outputPath": "C:\\Users\\huser\\Desktop\\CoreHW\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

@@ -33,8 +33,10 @@ builder.Services.AddSingleton<IbookService, bookService>();
 
 var app = builder.Build();
 
-
+// Keep previous middleware(s) and register the global error handler first.
+app.UseErrorHandling();
 app.UseMiddleware();
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {

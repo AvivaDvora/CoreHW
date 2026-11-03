@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "hAb+ZAsJXCk=",
+  "dgSpecHash": "Ia+NQKCxk6M=",
   "success": true,
-  "projectFilePath": "Z:\\יד תשפז\\פינסקי אהובה\\hw\\hw.csproj",
+  "projectFilePath": "C:\\Users\\huser\\Desktop\\CoreHW\\hw.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\huser\\.nuget\\packages\\microsoft.extensions.apidescription.server\\6.0.5\\microsoft.extensions.apidescription.server.6.0.5.nupkg.sha512",
     "C:\\Users\\huser\\.nuget\\packages\\microsoft.openapi\\1.2.3\\microsoft.openapi.1.2.3.nupkg.sha512",
