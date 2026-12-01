@@ -38,6 +38,9 @@ app.UseErrorHandling();
 app.UseMiddleware();
 
 // Configure the HTTP request pipeline.
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();

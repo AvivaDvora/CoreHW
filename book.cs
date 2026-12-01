@@ -6,6 +6,6 @@ public class book
 
     public int length { get; set; }
 
-    public string? auther{ get; set; }
+    public string? author{ get; set; }
 }
     

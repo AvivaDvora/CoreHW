@@ -1,0 +1,253 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f5ef">
+    <title>Bookroom — Your collection</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #202c29;
+            --muted: #737d77;
+            --paper: #f7f5ef;
+            --card: #fffefa;
+            --green: #355d4c;
+            --green-dark: #284a3c;
+            --line: #e7e5dc;
+            --coral: #c9775e;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-width: 320px;
+            min-height: 100vh;
+            color: var(--ink);
+            background:
+                radial-gradient(ellipse at 87% 2%, rgba(226, 218, 196, .36), transparent 31rem),
+                var(--paper);
+        }
+
+        button, input { font: inherit; }
+        button { cursor: pointer; }
+
+        .shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 82px;
+            border-bottom: 1px solid rgba(32, 44, 41, .09);
+        }
+
+        .brand { display: flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 750; letter-spacing: -.03em; }
+        .brand-mark {
+            display: grid;
+            width: 35px;
+            height: 35px;
+            place-items: center;
+            border-radius: 11px;
+            color: white;
+            background: var(--green);
+        }
+        .brand-mark svg { width: 20px; height: 20px; }
+        .header-note { color: var(--muted); font-size: 13px; }
+
+        main { padding: 66px 0 80px; }
+        .intro { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+        .eyebrow { margin: 0 0 12px; color: var(--coral); font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+        h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(38px, 5vw, 58px); font-weight: 500; letter-spacing: -.055em; line-height: 1.04; }
+        .subtitle { max-width: 470px; margin: 13px 0 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 45px;
+            padding: 0 17px;
+            border: 0;
+            border-radius: 8px;
+            color: white;
+            background: var(--green);
+            font-size: 13px;
+            font-weight: 700;
+            transition: background .16s ease, transform .16s ease;
+        }
+        .button:hover { background: var(--green-dark); transform: translateY(-1px); }
+        .button svg { width: 17px; height: 17px; }
+        .button.secondary { border: 1px solid var(--line); color: var(--ink); background: transparent; }
+        .button.secondary:hover { background: #f0eee6; }
+
+        .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 19px; }
+        .collection-title { display: flex; align-items: baseline; gap: 10px; }
+        h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 25px; font-weight: 500; letter-spacing: -.03em; }
+        .count { color: var(--muted); font-size: 12px; }
+        .search-wrap { position: relative; width: min(300px, 45vw); }
+        .search-wrap svg { position: absolute; top: 50%; left: 13px; width: 17px; height: 17px; color: #8a928b; transform: translateY(-50%); pointer-events: none; }
+        .search {
+            width: 100%;
+            height: 42px;
+            padding: 0 14px 0 39px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            outline: none;
+            color: var(--ink);
+            background: rgba(255, 254, 250, .75);
+            font-size: 13px;
+        }
+        .search:focus, .field input:focus { border-color: #93aa9c; box-shadow: 0 0 0 3px rgba(53, 93, 76, .1); }
+
+        .book-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+        .book-card {
+            position: relative;
+            display: flex;
+            min-height: 205px;
+            flex-direction: column;
+            padding: 20px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--card);
+            box-shadow: 0 3px 12px rgba(37, 45, 37, .025);
+            transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+        }
+        .book-card:hover { border-color: #d3d8cb; box-shadow: 0 10px 24px rgba(37, 45, 37, .07); transform: translateY(-2px); }
+        .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+        .book-symbol { display: grid; width: 40px; height: 45px; place-items: center; border-radius: 5px 9px 9px 5px; color: #f6f1e4; background: var(--green); box-shadow: inset 4px 0 rgba(255,255,255,.12); }
+        .book-symbol svg { width: 20px; height: 20px; }
+        .card-actions { display: flex; gap: 5px; }
+        .icon-button { display: grid; width: 32px; height: 32px; place-items: center; border: 0; border-radius: 7px; color: #7e8780; background: transparent; }
+        .icon-button:hover { color: var(--green); background: #f0f2ec; }
+        .icon-button.delete:hover { color: #a64e3d; background: #fbefeb; }
+        .icon-button svg { width: 16px; height: 16px; }
+        .book-title { margin: 19px 0 5px; overflow-wrap: anywhere; font-family: Georgia, "Times New Roman", serif; font-size: 21px; font-weight: 500; letter-spacing: -.025em; }
+        .book-author { margin: 0; color: var(--muted); font-size: 13px; }
+        .card-meta { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 21px; color: #69756e; font-size: 11px; }
+        .page-count { display: inline-flex; align-items: center; gap: 6px; }
+        .page-count svg { width: 14px; height: 14px; }
+        .book-number { color: #a3a99f; font-variant-numeric: tabular-nums; }
+
+        .notice { margin: 0 0 16px; padding: 12px 15px; border: 1px solid #e8c5bb; border-radius: 8px; color: #8b4434; background: #fff5f1; font-size: 13px; line-height: 1.5; }
+        .empty-state { grid-column: 1 / -1; padding: 55px 20px; border: 1px dashed #d9d9cf; border-radius: 10px; text-align: center; }
+        .empty-state svg { width: 31px; height: 31px; color: #849287; }
+        .empty-state h3 { margin: 13px 0 5px; font-family: Georgia, "Times New Roman", serif; font-size: 21px; font-weight: 500; }
+        .empty-state p { margin: 0; color: var(--muted); font-size: 13px; }
+
+        dialog { width: min(440px, calc(100% - 32px)); padding: 0; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); background: var(--card); box-shadow: 0 24px 80px rgba(29, 39, 33, .2); }
+        dialog::backdrop { background: rgba(25, 34, 30, .38); backdrop-filter: blur(2px); }
+        .dialog-inner { padding: 27px; }
+        .dialog-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; margin-bottom: 23px; }
+        .dialog-heading h2 { font-size: 27px; }
+        .dialog-heading p { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+        .close-button { margin: -7px -8px 0 0; }
+        .field { display: grid; gap: 7px; margin-bottom: 16px; }
+        .field label { font-size: 12px; font-weight: 700; }
+        .field input { width: 100%; height: 43px; padding: 0 12px; border: 1px solid var(--line); border-radius: 7px; outline: none; color: var(--ink); background: #fffefa; font-size: 13px; }
+        .form-error { min-height: 18px; margin: 0 0 12px; color: #a64e3d; font-size: 12px; }
+        .dialog-actions { display: flex; justify-content: flex-end; gap: 9px; }
+        .loading { grid-column: 1 / -1; padding: 45px; color: var(--muted); text-align: center; font-size: 13px; }
+
+        @media (max-width: 760px) {
+            main { padding-top: 47px; }
+            .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .intro { align-items: flex-start; }
+        }
+        @media (max-width: 540px) {
+            .shell { width: min(100% - 32px, 420px); }
+            header { min-height: 68px; }
+            .header-note { display: none; }
+            main { padding-top: 39px; }
+            .intro { display: block; margin-bottom: 32px; }
+            .intro > .button { margin-top: 21px; }
+            .toolbar { align-items: flex-start; flex-direction: column; }
+            .search-wrap { width: 100%; }
+            .book-grid { grid-template-columns: 1fr; }
+            .book-card { min-height: 190px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="shell">
+        <header>
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8"/></svg>
+                </span>
+                <span>Bookroom</span>
+            </div>
+            <span class="header-note">A little home for your books</span>
+        </header>
+
+        <main>
+            <section class="intro" aria-labelledby="page-title">
+                <div>
+                    <p class="eyebrow">The personal library</p>
+                    <h1 id="page-title">Stories worth<br>keeping close.</h1>
+                    <p class="subtitle">Your collection, all in one place. Keep track of the books you love and the ones still waiting to be read.</p>
+                </div>
+                <button class="button" id="add-book" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                    Add a book
+                </button>
+            </section>
+
+            <section aria-labelledby="collection-title">
+                <div class="toolbar">
+                    <div class="collection-title">
+                        <h2 id="collection-title">Your collection</h2>
+                        <span class="count" id="book-count"></span>
+                    </div>
+                    <label class="search-wrap">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+                        <input class="search" id="search" type="search" placeholder="Search title or author" aria-label="Search books">
+                    </label>
+                </div>
+                <div class="notice" id="notice" role="alert" hidden></div>
+                <div class="book-grid" id="book-grid" aria-live="polite">
+                    <div class="loading">Finding your books…</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <dialog id="book-dialog" aria-labelledby="dialog-title">
+        <form class="dialog-inner" id="book-form">
+            <div class="dialog-heading">
+                <div>
+                    <h2 id="dialog-title">Add a book</h2>
+                    <p id="dialog-subtitle">Add another story to your shelves.</p>
+                </div>
+                <button class="icon-button close-button" id="close-dialog" type="button" aria-label="Close dialog">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                </button>
+            </div>
+            <label class="field">
+                <span>Book title</span>
+                <input id="book-name" name="name" type="text" maxlength="120" required autocomplete="off" placeholder="e.g. The Midnight Library">
+            </label>
+            <label class="field">
+                <span>Author</span>
+                <input id="book-author" name="author" type="text" maxlength="100" required autocomplete="off" placeholder="e.g. Matt Haig">
+            </label>
+            <label class="field">
+                <span>Number of pages</span>
+                <input id="book-length" name="length" type="number" min="1" max="2147483647" step="1" required placeholder="320">
+            </label>
+            <p class="form-error" id="form-error" role="alert"></p>
+            <div class="dialog-actions">
+                <button class="button secondary" id="cancel-dialog" type="button">Cancel</button>
+                <button class="button" id="save-book" type="submit">Save book</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
+
+
